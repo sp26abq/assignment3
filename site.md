@@ -227,3 +227,7 @@ date-ordered sequence of full post contents in the main area.
 which term is selected, and consider what visitors see before selecting a term
 or when no posts match. Full post bodies contain HTML too, so treat that content
 carefully when displaying it.
+
+# Change Log
+
+- **2026-12-07:** Changed the site font in `starter.css` from Arial to **Georgia** (with Times New Roman and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
