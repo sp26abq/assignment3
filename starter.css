@@ -68,6 +68,18 @@ h1 {
   font-size: 1.3rem;
 }
 
+.card h2 a,
+.original-link {
+  color: var(--green);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.card h2 a:hover,
+.original-link:hover {
+  color: var(--blue);
+}
+
 .card .meta {
   color: var(--muted);
   font-size: 0.85rem;

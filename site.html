@@ -131,9 +131,16 @@
             <article class="card">
               ${image ? `<img src="${Loader.escapeHtml(image)}" alt="" loading="lazy" />` : ''}
               <div class="badges"><span class="pill site">${Loader.escapeHtml(row.site_title)}</span></div>
-              <h2>${Loader.escapeHtml(row.title || '(untitled)')}</h2>
+              <h2>
+                ${row.link
+                  ? `<a href="${Loader.escapeHtml(row.link)}" target="_blank" rel="noopener noreferrer">${Loader.escapeHtml(row.title || '(untitled)')}</a>`
+                  : Loader.escapeHtml(row.title || '(untitled)')}
+              </h2>
               <div class="meta">${Loader.escapeHtml(Loader.formatDate(row.date))}</div>
               <p>${Loader.escapeHtml(description)}</p>
+              ${row.link
+                ? `<p><a class="original-link" href="${Loader.escapeHtml(row.link)}" target="_blank" rel="noopener noreferrer">Read the original WordPress article ↗</a></p>`
+                : ''}
             </article>
           `;
         }).join('');
