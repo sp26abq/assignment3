@@ -232,3 +232,4 @@ carefully when displaying it.
 
 - **2026-12-07:** Changed the site font in `starter.css` from Georgia to **Times New Roman** (with Times and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
 - **2026-12-07:** Changed the background color in `starter.css` to **light blue** (`#e0ebff`). CSS controls the site's appearance, so this change updates the page background while leaving the HTML structure unchanged.
+- **2026-12-07:** Excluded posts from **site1** from the feed. The exclusion happens in `curation.sql`, where the posts are given `isPublic = 0`; the feed then excludes them through its public-post query. This is an editorial decision that affects which content is shown to visitors but does not change the underlying data structure or remove the records from `site-cache.json`.
