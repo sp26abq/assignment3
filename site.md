@@ -230,4 +230,4 @@ carefully when displaying it.
 
 # Change Log
 
-- **2026-12-07:** Changed the site font in `starter.css` from Arial to **Georgia** (with Times New Roman and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
+- **2026-12-07:** Changed the site font in `starter.css` from Georgia to **Times New Roman** (with Times and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
