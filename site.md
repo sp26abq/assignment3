@@ -231,3 +231,4 @@ carefully when displaying it.
 # Change Log
 
 - **2026-12-07:** Changed the site font in `starter.css` from Georgia to **Times New Roman** (with Times and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
+- **2026-12-07:** Changed the background color in `starter.css` to **light blue** (`#e0ebff`). CSS controls the site's appearance, so this change updates the page background while leaving the HTML structure unchanged.
