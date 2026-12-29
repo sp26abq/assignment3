@@ -1,18 +1,19 @@
 ---
-title: "How the Days Out in Herts site works"
+title: "How the Active in Herts site works"
 subtitle: "A beginner-friendly tour of site.html"
 ---
 
 # The site's job
 
-**Days Out in Herts** brings posts from several WordPress sites into one
+**Active in Herts** brings posts from several WordPress sites into one
 browsable page.
 
 - Visitors can filter posts by source site or category.
 - Each matching post appears as a card with a title, date, short description,
   and (when available) a photo.
-- The page uses the visitor profile in `persona.md`: a Hertfordshire parent
-  looking for family-friendly outdoor activities and some local fitness options.
+- The page uses the visitor profile in `persona.md`: a student who is new
+  to Hatfield and wants free or low cost walks, parks, gyms and local places
+  to explore, with beginner friendly options easy to find.
 
 The page is not a WordPress theme. It reads an exported dataset and builds a
 small, separate browsing experience in the web browser.
@@ -232,5 +233,11 @@ carefully when displaying it.
 
 - **2026-12-07:** Changed the site font in `starter.css` from Georgia to **Times New Roman** (with Times and serif fallbacks). In keeping with the design philosophy that CSS controls appearance, this update changes how page text looks while leaving the HTML structure and content unchanged.
 - **2026-12-07:** Changed the background color in `starter.css` to **light blue** (`#e0ebff`). CSS controls the site's appearance, so this change updates the page background while leaving the HTML structure unchanged.
-- **2026-12-07:** Excluded posts from **site1** from the feed. The exclusion happens in `curation.sql`, where the posts are given `isPublic = 0`; the feed then excludes them through its public-post query. This is an editorial decision that affects which content is shown to visitors but does not change the underlying data structure or remove the records from `site-cache.json`.
+- **2026-12-07:** Recorded an idea to exclude an arbitrary source. This note
+  was corrected on 2026-12-29 because the earlier wording claimed a
+  `curation.sql` change that had not actually been made.
 - **2026-12-07:** Added a link to each card that opens the original WordPress article in a new tab. The card title and an explicit “Read the original WordPress article” link use the `p.link` value returned by the feed query; links include `noopener noreferrer` for safe new-tab behaviour.
+- **2026-12-29:** Chose the new student in Hatfield persona and renamed the
+  site to Active in Herts. The heading test text was removed, the subtitle now
+  speaks to new students, and `persona.md` records the place, activity and
+  effort level navigation model that later stages will build.
