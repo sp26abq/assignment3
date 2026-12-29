@@ -43,18 +43,20 @@ In `<head>`, the page sets its title and mobile viewport, then loads:
 - `sql.js`, which lets JavaScript run a SQLite database in the browser.
 - The hosted `Loader` helper, which prepares the database and provides small
   display helpers.
-- `starter.css`, which contains the main visual styles.
+- `site.css`, which contains the visual styles.
+- `site.js`, which queries the database and draws the page.
 
 The `<body>` contains a few named placeholders:
 
 ```html
-<div class="status-line" id="status-line">Loading...</div>
-<div class="pill-row" id="filters"></div>
+<p class="status-line" id="status-line">Loading...</p>
+<div id="filters"></div>
 <div id="content" class="grid"></div>
 ```
 
-JavaScript finds these elements by their `id` and fills them in. The extra
-`<style>` block in the page adds image-specific rules on top of `starter.css`.
+JavaScript in `site.js` finds these elements by their `id` and fills them
+in. All styling lives in `site.css`, so `site.html` stays a small page
+skeleton with a header, a browse panel, the card grid and a footer.
 
 # Preparing the data
 
@@ -158,8 +160,8 @@ loading error is caught and shown as a failure message.
   those requests from working.
 - Post content contains WordPress-style HTML. The image finder expects a
   double-quoted `src` on an `<img>` tag and uses only the first matching image.
-- Cards show a summary, not the full post. Although the SQL selects a post
-  link, the current card markup does not make the card clickable.
+- Cards show a summary, not the full post. The card title and the
+  original article link open the source post in a new tab.
 - All matching posts are displayed; there is no pagination or search box.
 
 # Takeaway
@@ -246,3 +248,19 @@ carefully when displaying it.
   records, family led records and exact duplicate titles are hidden.
   SQLite check: 252 public records before curation, 245 visible with
   the starter curation, and 179 visible with the student curation.
+- **2026-12-29:** Built the first complete site structure. Styling moved
+  from `starter.css` and an inline style block into `site.css`, and the
+  page behaviour moved from an inline script into `site.js`. The page now
+  has a green header for new students in Hatfield, a browse panel with
+  grouped source and category filter buttons, a live result count, photo
+  cards with source badges, an empty state message and a footer note.
+  Filter buttons are real buttons with a pressed state for keyboard and
+  assistive technology users. The Family Fun category label is hidden in
+  the filter list because it does not help a new student choose, while
+  its useful parks and sports posts stay visible under other labels.
+  A card photo that cannot load removes itself instead of leaving a
+  blank space, which matters when the local image folders are absent.
+  Header points show the real curated count from the database, the
+  status line speaks to students instead of naming data files, card
+  dates are easier to read, and shortened descriptions end with dots
+  instead of stopping mid sentence.
