@@ -241,3 +241,8 @@ carefully when displaying it.
   site to Active in Herts. The heading test text was removed, the subtitle now
   speaks to new students, and `persona.md` records the place, activity and
   effort level navigation model that later stages will build.
+- **2026-12-29:** Rebuilt `curation.sql` for the new student persona.
+  Boilerplate, empty navigation pages, sales package pages, food led
+  records, family led records and exact duplicate titles are hidden.
+  SQLite check: 252 public records before curation, 245 visible with
+  the starter curation, and 179 visible with the student curation.
