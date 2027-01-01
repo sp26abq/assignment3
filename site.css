@@ -366,3 +366,81 @@ h1 {
     transition: none;
   }
 }
+
+/* Search and load more, improvement one */
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search-label {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-input {
+  flex: 1 1 260px;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf8;
+}
+
+.search-input:focus-visible {
+  outline: 3px solid #f5c86b;
+  outline-offset: 2px;
+  border-color: var(--green-bright);
+}
+
+.clear-button,
+.load-more-button {
+  appearance: none;
+  min-height: 46px;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear-button {
+  background: #ffffff;
+  color: var(--green);
+}
+
+.clear-button:hover {
+  background: var(--green-soft);
+}
+
+.load-more-row {
+  margin: 26px 0 0;
+  text-align: center;
+}
+
+.load-more-button {
+  background: var(--green);
+  color: #ffffff;
+  padding-inline: 26px;
+}
+
+.load-more-button:hover {
+  background: var(--green-bright);
+}
+
+.clear-button:focus-visible,
+.load-more-button:focus-visible {
+  outline: 3px solid #f5c86b;
+  outline-offset: 2px;
+}

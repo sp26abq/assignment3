@@ -42,11 +42,31 @@
           </p>
         </div>
         <p class="status-line" id="status-line">Loading...</p>
+        <form class="search-row" id="search-form" role="search">
+          <label class="search-label" for="search-input">
+            Search ideas
+          </label>
+          <input
+            class="search-input"
+            id="search-input"
+            type="search"
+            placeholder="Try badminton, yoga, free, Hatfield..."
+            autocomplete="off"
+          />
+          <button class="clear-button" id="clear-filters" type="button">
+            Clear all filters
+          </button>
+        </form>
         <div id="filters"></div>
       </section>
 
       <section aria-label="Activity ideas">
         <div id="content" class="grid"></div>
+        <p class="load-more-row">
+          <button class="load-more-button" id="load-more" type="button" hidden>
+            Show more ideas
+          </button>
+        </p>
       </section>
 
       <footer class="site-footer">

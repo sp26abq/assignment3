@@ -8,7 +8,7 @@ subtitle: "A beginner-friendly tour of site.html"
 **Active in Herts** brings posts from several WordPress sites into one
 browsable page.
 
-- Visitors can filter posts by source site or category.
+- Visitors can search, and filter by place, activity and effort level.
 - Each matching post appears as a card with a title, date, short description,
   and (when available) a photo.
 - The page uses the visitor profile in `persona.md`: a student who is new
@@ -100,21 +100,36 @@ puts newer dates first, assuming the stored date values sort consistently.
 
 # How the filters work
 
-`renderFilters()` creates buttons for **All sites**, each site, **All
-categories**, and each category. When a visitor clicks a button:
+Improvement one replaced source site and category browsing with the
+way a new student thinks. The browse panel now has:
 
-1. The handler reads its `data-kind` and `data-value`.
-2. It updates the matching filter in `state`.
-3. It redraws the filter buttons and runs the post query again.
+1. A search box over titles, excerpts and content.
+2. A Place group from real place tags: Hatfield, St Albans, Hemel
+   Hempstead, Watford and Welwyn Garden City.
+3. An Activity group that maps real WordPress categories into
+   student language: Fitness and sport, Walks and outdoors, Places
+   to explore, Wellbeing, and Student life and savings.
+4. An Effort level group from real tags: Beginner, Moderate and
+   Intense. Beginner also includes the lowercase beginners tag.
+5. A Clear all filters button and load more in batches of 24 cards
+   instead of rendering every match at once.
 
-`buildQuery()` adds a condition only when a filter has a value. The site and
-category conditions can both apply, so a visitor can narrow results by both.
-The category condition follows the post-to-term links and checks the site and
-term kind as well as the term ID. This matters because IDs can repeat between
-different WordPress sites.
+Filters combine together. Each selected filter adds one condition
+to the SQL query in `buildQuery()`. Term conditions follow the
+post-to-term links and check the site and term kind as well as the
+term ID. This matters because IDs can repeat between different
+WordPress sites, and without the site check posts would leak
+between sites.
 
-Values supplied to the SQL query use `?` placeholders and a separate parameter
-list, rather than being pasted into the SQL text.
+Filter button counts are real counts from the curated database,
+worked out when the page loads. Search text is passed as a query
+parameter with LIKE wildcards escaped, never pasted into the SQL
+text. The result count announces how many ideas match and how many
+are showing, and an empty result explains how to recover instead
+of showing a blank page.
+
+Source site is still shown as a badge on each card, so a visitor
+can see where an idea came from without browsing by source.
 
 # Turning rows into cards
 
@@ -162,7 +177,8 @@ loading error is caught and shown as a failure message.
   double-quoted `src` on an `<img>` tag and uses only the first matching image.
 - Cards show a summary, not the full post. The card title and the
   original article link open the source post in a new tab.
-- All matching posts are displayed; there is no pagination or search box.
+- Effort level depends on tags, and not every post has an effort
+  tag, so some suitable posts do not appear under Beginner.
 
 # Takeaway
 
@@ -264,3 +280,12 @@ carefully when displaying it.
   status line speaks to students instead of naming data files, card
   dates are easier to read, and shortened descriptions end with dots
   instead of stopping mid sentence.
+- **2027-01-01:** Improvement one, finding the right activity.
+  Search plus place, activity and effort level filters replaced
+  source site and category browsing. Filters combine in
+  parameterised SQL with site aware term joins, counts on buttons
+  are real curated counts, clear all filters and an empty state
+  with recovery guidance were added, and cards load in batches of
+  24 with a show more button. Real counts at build time: 179
+  curated ideas, Hatfield 11, Fitness and sport 43, Walks and
+  outdoors 43, Beginner 19, and a badminton search matching 16.
